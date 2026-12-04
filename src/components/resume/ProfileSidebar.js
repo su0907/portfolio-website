@@ -43,7 +43,7 @@ export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
   } text-white uppercase tracking-wider`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-0 print:grid print:grid-cols-2 print:gap-4">
       {/* 연락처 */}
       <div className={card}>
         <h3 className={heading}>Contact</h3>
@@ -62,6 +62,9 @@ export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
           >
             🔗 github.com/su0907
           </a>
+          <p className="hidden print:block">
+            🌐 my-portfolio-wine-gamma-90.vercel.app
+          </p>
         </div>
       </div>
 
@@ -87,9 +90,9 @@ export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
       </div>
 
       {/* 기술 */}
-      <div className={card}>
+      <div className={`${card} print:col-span-2`}>
         <h3 className={heading}>Skills</h3>
-        <div className="space-y-5">
+        <div className="space-y-5 print:space-y-0 print:grid print:grid-cols-4 print:gap-4">
           {skillGroups.map((group) => (
             <div key={group.title}>
               <p className={`text-xs font-bold mb-2 ${themeColors.accent}`}>

@@ -1,4 +1,5 @@
 import React from "react";
+import { projectData } from "../../data/projectData";
 
 export const ProjectCards = ({ isDarkMode, themeColors, onProjectSelect }) => {
   const projects = [
@@ -57,7 +58,7 @@ export const ProjectCards = ({ isDarkMode, themeColors, onProjectSelect }) => {
         </span>
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 print:hidden">
         {projects.map((project, idx) => (
           <button
             key={project.id}
@@ -103,6 +104,54 @@ export const ProjectCards = ({ isDarkMode, themeColors, onProjectSelect }) => {
             </div>
           </button>
         ))}
+      </div>
+
+      {/* 인쇄(PDF)용: 카드 대신 프로젝트 내용을 펼쳐서 보여 줌 */}
+      <div className="hidden print:block space-y-4">
+        {projects.map((card) => {
+          const p = projectData[card.id];
+          if (!p) return null;
+          return (
+            <article
+              key={card.id}
+              className="print-avoid-break border border-gray-200 rounded-lg p-4"
+            >
+              <h3 className="text-lg font-bold text-blue-900">
+                {card.icon} {p.title}
+              </h3>
+              <p className="text-xs text-gray-500 mt-1">
+                {p.period} · {p.type} · {p.tech}
+              </p>
+              <p className="text-sm text-gray-700 mt-2">{p.description}</p>
+              <div className="grid grid-cols-2 gap-4 mt-3 text-sm text-gray-700">
+                <div>
+                  <p className="font-bold text-blue-900 mb-1">주요 기능</p>
+                  <ul className="list-disc pl-4 space-y-0.5">
+                    {p.features.slice(0, 4).map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-bold text-blue-900 mb-1">성과</p>
+                  <ul className="list-disc pl-4 space-y-0.5">
+                    {p.achievements.slice(0, 3).map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <p className="text-xs text-gray-600 mt-2">
+                기술: {p.techStack.join(", ")}
+              </p>
+              {p.github && (
+                <p className="text-xs text-blue-700 mt-1">
+                  {p.github.replace("https://", "")}
+                </p>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

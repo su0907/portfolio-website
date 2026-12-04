@@ -22,6 +22,11 @@ body {
 }
 
 /* 인쇄 최적화 */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
 @media print {
   /* 배경색 유지 */
   * {
@@ -34,12 +39,26 @@ body {
     background: white !important;
   }
 
-  /* 페이지 나누기 방지 */
-  section,
+  /* 카드 단위로만 페이지 나누기 방지 (섹션 전체를 막으면 빈 페이지가 생김) */
   .rounded-lg,
-  .shadow-lg {
+  .print-avoid-break {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  /* 제목이 페이지 맨 아래에 혼자 남지 않도록 */
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* 그림자는 종이에서 지저분해 보여서 테두리로 대체 */
+  .shadow,
+  .shadow-lg,
+  .shadow-xl {
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb;
   }
 
   /* 상단 고정 버튼만 숨기기 (다크모드, 인쇄 버튼) */

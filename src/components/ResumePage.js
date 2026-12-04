@@ -62,10 +62,10 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
         isDarkMode ? "bg-gray-900" : "bg-gray-50"
       } print:bg-white`}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-16 sm:py-16 print:py-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-16 sm:py-16 print:p-0">
         {/* 헤더 섹션 */}
         <header
-          className={`mb-12 sm:mb-16 pb-8 border-b-4 ${
+          className={`mb-12 sm:mb-16 print:mb-6 pb-8 print:pb-5 border-b-4 ${
             isDarkMode ? "border-blue-500" : "border-blue-600"
           }`}
         >
@@ -129,9 +129,9 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
         </header>
 
         {/* 메인 컨텐츠 */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 print:grid-cols-1 print:gap-6">
           {/* 우측 메인 컨텐츠 (모바일에서는 먼저 보이도록) */}
-          <div className="md:col-span-3 md:order-2 space-y-12">
+          <div className="md:col-span-3 md:order-2 print:col-span-1 space-y-12 print:space-y-8">
             {/* 프로젝트 */}
             <ProjectCards
               isDarkMode={isDarkMode}
@@ -200,7 +200,7 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
           </div>
 
           {/* 좌측 사이드바 */}
-          <div className="md:col-span-1 md:order-1">
+          <div className="md:col-span-1 md:order-1 print:col-span-1 print:order-first">
             <ProfileSidebar isDarkMode={isDarkMode} themeColors={themeColors} />
           </div>
         </div>
