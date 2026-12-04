@@ -49,14 +49,16 @@ export const ProjectCards = ({ isDarkMode, themeColors, onProjectSelect }) => {
   return (
     <section>
       <h2
-        className={`text-3xl font-bold mb-6 ${themeColors.text} flex items-center gap-3`}
+        className={`text-2xl sm:text-3xl font-bold mb-6 ${themeColors.text} flex flex-wrap items-center gap-x-3`}
       >
         Projects
-        <span className="text-lg font-normal text-gray-500">- 프로젝트</span>
+        <span className="text-base sm:text-lg font-normal text-gray-500">
+          - 프로젝트
+        </span>
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {projects.map((project) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map((project, idx) => (
           <button
             key={project.id}
             onClick={() => onProjectSelect(project.id)}
@@ -66,7 +68,14 @@ export const ProjectCards = ({ isDarkMode, themeColors, onProjectSelect }) => {
                 : "bg-white hover:bg-gray-50"
             } rounded-lg shadow-lg p-6 text-left transition-all transform hover:scale-105 cursor-pointer`}
           >
-            <div className="text-4xl mb-3">{project.icon}</div>
+            <div className="flex items-start justify-between mb-3">
+              <span className="text-4xl">{project.icon}</span>
+              {idx < 3 && (
+                <span className="text-xs font-bold px-2 py-1 rounded bg-blue-600 text-white">
+                  최근
+                </span>
+              )}
+            </div>
             <h3 className={`text-xl font-bold mb-2 ${themeColors.text}`}>
               {project.title}
             </h3>

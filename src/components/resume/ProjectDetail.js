@@ -1,6 +1,8 @@
 import React, { useEffect } from "react";
-import { projectData } from "../../data/projectData";
+import { projectData, troubleshootingData } from "../../data/projectData";
 import { AladinDetail } from "../AladinDetail";
+import { ArchitectureDiagram } from "./ArchitectureDiagram";
+import { TroubleshootingCard } from "./Troubleshooting";
 
 export const ProjectDetail = ({
   projectId,
@@ -16,6 +18,8 @@ export const ProjectDetail = ({
   }, []);
 
   if (!project) return null;
+
+  const troubles = troubleshootingData.filter((t) => t.projectId === projectId);
 
   // 알라딘 프로젝트는 특별한 레이아웃 사용
   if (projectId === "aladin") {
@@ -33,7 +37,7 @@ export const ProjectDetail = ({
     <div
       className={`min-h-screen ${
         isDarkMode ? "bg-gray-900" : "bg-gray-50"
-      } py-16 px-8`}
+      } pt-24 pb-16 sm:py-16 px-5 sm:px-8`}
     >
       <div className="max-w-5xl mx-auto">
         {/* 뒤로가기 버튼 */}
@@ -67,7 +71,7 @@ export const ProjectDetail = ({
             isDarkMode ? "bg-gray-800" : "bg-white"
           } rounded-lg shadow-xl p-8 mb-8`}
         >
-          <h1 className={`text-4xl font-bold mb-3 ${themeColors.text}`}>
+          <h1 className={`text-3xl sm:text-4xl font-bold mb-3 ${themeColors.text}`}>
             {project.title}
           </h1>
           <div className={`flex flex-wrap gap-4 text-sm ${themeColors.secondary} mb-4`}>
@@ -89,6 +93,11 @@ export const ProjectDetail = ({
             </a>
           )}
         </div>
+
+        {/* 시스템 구조 */}
+        {project.architecture && (
+          <ArchitectureDiagram isDarkMode={isDarkMode} themeColors={themeColors} />
+        )}
 
         {/* 기술 스택 */}
         <div
@@ -176,6 +185,25 @@ export const ProjectDetail = ({
             ))}
           </ul>
         </div>
+
+        {/* 문제 해결 기록 */}
+        {troubles.length > 0 && (
+          <div className="mt-8">
+            <h2 className={`text-2xl font-bold mb-4 ${themeColors.text}`}>
+              문제 해결 기록
+            </h2>
+            <div className="space-y-6">
+              {troubles.map((item) => (
+                <TroubleshootingCard
+                  key={item.id}
+                  item={item}
+                  isDarkMode={isDarkMode}
+                  themeColors={themeColors}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

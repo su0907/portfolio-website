@@ -1,21 +1,52 @@
 import React from "react";
 
+// 별점 대신 "무엇을 해 봤는지"로 보여 주는 기술 목록
+const skillGroups = [
+  {
+    title: "Backend",
+    items: [
+      { name: "Java · Spring Boot", desc: "REST API, 도메인별 계층 구조, JPA" },
+      { name: "Spring Security · JWT", desc: "로그인, 권한 구분, 소셜 로그인" },
+      { name: "MySQL", desc: "스키마 설계, JPA 연동" },
+    ],
+  },
+  {
+    title: "Mobile · Frontend",
+    items: [
+      { name: "React Native (Expo)", desc: "지도, 위치, 앱 2개 개발" },
+      { name: "React", desc: "관리자 웹, 포트폴리오 사이트" },
+      { name: "Flutter · Kotlin", desc: "팀 프로젝트 앱 개발" },
+    ],
+  },
+  {
+    title: "Cloud · DevOps",
+    items: [
+      { name: "AWS EC2", desc: "서버 배포, GPU 학습 환경" },
+      { name: "Docker Compose · Caddy", desc: "MySQL + 서버 + HTTPS 구성" },
+      { name: "Git · GitHub", desc: "브랜치 전략, 충돌 해결" },
+    ],
+  },
+  {
+    title: "AI · Data",
+    items: [
+      { name: "Python · PyTorch", desc: "이상탐지 모델 비교 실험" },
+      { name: "Pandas · 크롤링", desc: "베스트셀러 데이터 분석" },
+      { name: "LLM 연동", desc: "Ollama 로컬 LLM으로 텍스트 분석" },
+    ],
+  },
+];
+
 export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
+  const card = `${isDarkMode ? "bg-gray-800" : "bg-white"} p-6 rounded-lg shadow-lg`;
+  const heading = `text-sm font-bold mb-4 px-3 py-1 ${
+    isDarkMode ? "bg-gray-700" : "bg-gray-900"
+  } text-white uppercase tracking-wider`;
+
   return (
     <div className="space-y-6">
-      {/* 프로필 & 연락처 */}
-      <div
-        className={`${
-          isDarkMode ? "bg-gray-800" : "bg-white"
-        } p-6 rounded-lg shadow-lg`}
-      >
-        <h3
-          className={`text-sm font-bold mb-4 px-3 py-1 ${
-            isDarkMode ? "bg-gray-700" : "bg-gray-900"
-          } text-white uppercase tracking-wider`}
-        >
-          Profile / Contact
-        </h3>
+      {/* 연락처 */}
+      <div className={card}>
+        <h3 className={heading}>Contact</h3>
         <div className={`space-y-2 text-sm ${themeColors.secondary}`}>
           <a
             href="mailto:raanggo@naver.com"
@@ -23,10 +54,6 @@ export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
           >
             📧 raanggo@naver.com
           </a>
-          <p>🎓 인하공업전문대학</p>
-          <p className="pl-4">컴퓨터정보공학과</p>
-          <p className="pl-4">전공심화(학사) 재학</p>
-          <p className="pl-4">2027.02 졸업예정</p>
           <a
             href="https://github.com/su0907"
             target="_blank"
@@ -38,242 +65,50 @@ export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
         </div>
       </div>
 
-      {/* Languages */}
-      <div
-        className={`${
-          isDarkMode ? "bg-gray-800" : "bg-white"
-        } p-6 rounded-lg shadow-lg`}
-      >
-        <h3
-          className={`text-sm font-bold mb-4 px-3 py-1 ${
-            isDarkMode ? "bg-gray-700" : "bg-gray-900"
-          } text-white uppercase tracking-wider`}
-        >
-          Languages
-        </h3>
-        <div className={`${themeColors.secondary} text-sm space-y-3`}>
+      {/* 학력 */}
+      <div className={card}>
+        <h3 className={heading}>Education</h3>
+        <div className={`space-y-3 text-sm ${themeColors.secondary}`}>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <span>한국어</span>
-              <div className="flex gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">
-                    ★
-                  </span>
-                ))}
-              </div>
-            </div>
+            <p className={`font-semibold ${themeColors.text}`}>
+              인하공업전문대학
+            </p>
+            <p>컴퓨터정보공학과 전공심화 (학사)</p>
+            <p className="opacity-75">2026.03 - 2027.02 (졸업예정)</p>
           </div>
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <span>English</span>
-              <div className="flex gap-1">
-                {[...Array(3)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">
-                    ★
-                  </span>
-                ))}
-                {[...Array(2)].map((_, i) => (
-                  <span key={i} className="text-gray-400">
-                    ★
-                  </span>
-                ))}
-              </div>
-            </div>
+            <p className={`font-semibold ${themeColors.text}`}>
+              인하공업전문대학
+            </p>
+            <p>컴퓨터정보공학과 (전문학사)</p>
+            <p className="opacity-75">2023.03 - 2026.02</p>
           </div>
         </div>
       </div>
 
-      {/* Skills */}
-      <div
-        className={`${
-          isDarkMode ? "bg-gray-800" : "bg-white"
-        } p-6 rounded-lg shadow-lg`}
-      >
-        <h3
-          className={`text-sm font-bold mb-4 px-3 py-1 ${
-            isDarkMode ? "bg-gray-700" : "bg-gray-900"
-          } text-white uppercase tracking-wider`}
-        >
-          Skills
-        </h3>
-
-        <div className="space-y-4">
-          {/* Frontend */}
-          <div>
-            <p className={`text-xs font-semibold mb-2 ${themeColors.text}`}>
-              Frontend
-            </p>
-            <div className={`text-sm ${themeColors.secondary} space-y-1`}>
-              <div className="flex justify-between">
-                <span>React</span>
-                <div className="flex gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  <span className="text-gray-400">★</span>
-                </div>
-              </div>
-              <div className="flex justify-between">
-                <span>JavaScript</span>
-                <div className="flex gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  <span className="text-gray-400">★</span>
-                </div>
-              </div>
-              <div className="flex justify-between">
-                <span>HTML/CSS</span>
-                <div className="flex gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  <span className="text-gray-400">★</span>
-                </div>
-              </div>
-              <div className="flex justify-between">
-                <span>Flutter</span>
-                <div className="flex gap-1">
-                  {[...Array(3)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  {[...Array(2)].map((_, i) => (
-                    <span key={i} className="text-gray-400">
-                      ★
-                    </span>
-                  ))}
-                </div>
-              </div>
+      {/* 기술 */}
+      <div className={card}>
+        <h3 className={heading}>Skills</h3>
+        <div className="space-y-5">
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <p className={`text-xs font-bold mb-2 ${themeColors.accent}`}>
+                {group.title}
+              </p>
+              <ul className="space-y-2">
+                {group.items.map((item) => (
+                  <li key={item.name}>
+                    <p className={`text-sm font-semibold ${themeColors.text}`}>
+                      {item.name}
+                    </p>
+                    <p className={`text-xs ${themeColors.secondary}`}>
+                      {item.desc}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          {/* Backend */}
-          <div>
-            <p className={`text-xs font-semibold mb-2 ${themeColors.text}`}>
-              Backend
-            </p>
-            <div className={`text-sm ${themeColors.secondary} space-y-1`}>
-              <div className="flex justify-between">
-                <span>Java</span>
-                <div className="flex gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  <span className="text-gray-400">★</span>
-                </div>
-              </div>
-              <div className="flex justify-between">
-                <span>Spring Boot</span>
-                <div className="flex gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  <span className="text-gray-400">★</span>
-                </div>
-              </div>
-              <div className="flex justify-between">
-                <span>MySQL</span>
-                <div className="flex gap-1">
-                  {[...Array(3)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  {[...Array(2)].map((_, i) => (
-                    <span key={i} className="text-gray-400">
-                      ★
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="flex justify-between">
-                <span>Firebase</span>
-                <div className="flex gap-1">
-                  {[...Array(3)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  {[...Array(2)].map((_, i) => (
-                    <span key={i} className="text-gray-400">
-                      ★
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Tools */}
-          <div>
-            <p className={`text-xs font-semibold mb-2 ${themeColors.text}`}>
-              Tools
-            </p>
-            <div className={`text-sm ${themeColors.secondary} space-y-1`}>
-              <div className="flex justify-between">
-                <span>Git</span>
-                <div className="flex gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                  <span className="text-gray-400">★</span>
-                </div>
-              </div>
-              <div className="flex justify-between">
-                <span>VS Code</span>
-                <div className="flex gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 최근 프로젝트에서 사용한 기술 */}
-          <div>
-            <p className={`text-xs font-semibold mb-2 ${themeColors.text}`}>
-              Recent Projects
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "React Native",
-                "TypeScript",
-                "Spring Security",
-                "JPA",
-                "Python",
-                "PyTorch",
-                "AWS EC2",
-                "Docker",
-              ].map((tech) => (
-                <span
-                  key={tech}
-                  className={`text-xs px-2 py-1 rounded ${
-                    isDarkMode ? "bg-gray-700" : "bg-blue-50"
-                  } ${themeColors.secondary}`}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>

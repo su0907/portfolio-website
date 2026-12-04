@@ -3,6 +3,7 @@ import { ProfileSidebar } from "./resume/ProfileSidebar";
 import { PersonalStatement } from "./resume/PersonalStatement";
 import { ProjectCards } from "./resume/ProjectCards";
 import { ProjectDetail } from "./resume/ProjectDetail";
+import { Troubleshooting } from "./resume/Troubleshooting";
 
 export const ResumePage = ({ isDarkMode, themeColors }) => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -52,25 +53,27 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
     );
   }
 
-  // 메인 이력서 페이지
+  const card = isDarkMode ? "bg-gray-800" : "bg-white";
+
+  // 메인 페이지
   return (
     <div
       className={`min-h-screen ${
         isDarkMode ? "bg-gray-900" : "bg-gray-50"
       } print:bg-white`}
     >
-      <div className="max-w-6xl mx-auto px-8 py-16 print:py-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-16 sm:py-16 print:py-8">
         {/* 헤더 섹션 */}
         <header
-          className={`mb-16 pb-8 border-b-4 ${
+          className={`mb-12 sm:mb-16 pb-8 border-b-4 ${
             isDarkMode ? "border-blue-500" : "border-blue-600"
           }`}
         >
-          <div className="flex items-start justify-between gap-8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 text-center sm:text-left">
             {/* 프로필 사진 */}
             <div className="flex-shrink-0">
               <div
-                className={`w-32 h-32 rounded-full overflow-hidden border-4 ${
+                className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 ${
                   isDarkMode ? "border-gray-600" : "border-gray-300"
                 }`}
               >
@@ -84,58 +87,82 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
 
             {/* 이름 및 직무 */}
             <div className="flex-1">
-              <h1 className={`text-6xl font-bold mb-2 ${themeColors.text}`}>
+              <h1
+                className={`text-5xl sm:text-6xl font-bold mb-2 ${themeColors.text}`}
+              >
                 김민수
               </h1>
-              <div
-                className={`inline-block px-4 py-1 mt-2 ${
-                  isDarkMode ? "bg-gray-800" : "bg-gray-800"
-                } text-white text-sm uppercase tracking-wider`}
-              >
+              <div className="inline-block px-4 py-1 mt-2 bg-gray-800 text-white text-sm uppercase tracking-wider">
                 Full-Stack Developer
               </div>
 
               {/* 한 줄 소개 */}
               <p
-                className={`mt-6 text-lg leading-relaxed ${themeColors.secondary}`}
+                className={`mt-5 text-base sm:text-lg leading-relaxed ${themeColors.secondary}`}
               >
-                끊임없이 배우고 성장하며, 사용자 중심의 가치 있는 서비스를
-                개발하는 풀스택 개발자입니다.
+                기획부터 배포까지 직접 해 보며, 서비스를 끝까지 완성하는
+                개발자입니다.
               </p>
+
+              {/* 핵심 숫자 */}
+              <div className="mt-6 grid grid-cols-3 gap-3 max-w-md mx-auto sm:mx-0">
+                {[
+                  { value: "6", label: "프로젝트" },
+                  { value: "AWS", label: "직접 배포" },
+                  { value: "0.9567", label: "이상탐지 AUROC" },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className={`${card} rounded-lg shadow py-3 px-2 text-center`}
+                  >
+                    <p className={`text-xl font-bold ${themeColors.accent}`}>
+                      {item.value}
+                    </p>
+                    <p className={`text-xs mt-1 ${themeColors.secondary}`}>
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </header>
 
         {/* 메인 컨텐츠 */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* 좌측 사이드바 */}
-          <div className="md:col-span-1">
-            <ProfileSidebar isDarkMode={isDarkMode} themeColors={themeColors} />
-          </div>
+          {/* 우측 메인 컨텐츠 (모바일에서는 먼저 보이도록) */}
+          <div className="md:col-span-3 md:order-2 space-y-12">
+            {/* 프로젝트 */}
+            <ProjectCards
+              isDarkMode={isDarkMode}
+              themeColors={themeColors}
+              onProjectSelect={handleProjectSelect}
+            />
 
-          {/* 우측 메인 컨텐츠 */}
-          <div className="md:col-span-3 space-y-12">
-            {/* 자기소개, 성장과정, 성격, 지원동기 */}
+            {/* 트러블슈팅 */}
+            <Troubleshooting
+              isDarkMode={isDarkMode}
+              themeColors={themeColors}
+              onProjectSelect={handleProjectSelect}
+            />
+
+            {/* 자기소개 */}
             <PersonalStatement
               isDarkMode={isDarkMode}
               themeColors={themeColors}
             />
 
-            {/* Achievements & Certifications */}
+            {/* 수상 및 자격증 */}
             <section>
               <h2
-                className={`text-3xl font-bold mb-6 ${themeColors.text} flex items-center gap-3`}
+                className={`text-2xl sm:text-3xl font-bold mb-6 ${themeColors.text} flex flex-wrap items-center gap-x-3`}
               >
-                Achievements & Certifications
-                <span className="text-lg font-normal text-gray-500">
-                  - 수상 및 자격증
+                Certifications & Awards
+                <span className="text-base sm:text-lg font-normal text-gray-500">
+                  - 자격증 및 수상
                 </span>
               </h2>
-              <div
-                className={`${
-                  isDarkMode ? "bg-gray-800" : "bg-white"
-                } rounded-lg shadow-lg p-6`}
-              >
+              <div className={`${card} rounded-lg shadow-lg p-6`}>
                 <div
                   className={`border-l-4 ${
                     isDarkMode ? "border-blue-500" : "border-blue-600"
@@ -170,13 +197,11 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
                 </div>
               </div>
             </section>
+          </div>
 
-            {/* Projects */}
-            <ProjectCards
-              isDarkMode={isDarkMode}
-              themeColors={themeColors}
-              onProjectSelect={handleProjectSelect}
-            />
+          {/* 좌측 사이드바 */}
+          <div className="md:col-span-1 md:order-1">
+            <ProfileSidebar isDarkMode={isDarkMode} themeColors={themeColors} />
           </div>
         </div>
       </div>
