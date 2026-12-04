@@ -1,7 +1,112 @@
 export const projectData = {
+  travel: {
+    title: "여행 일정 생성 앱 - 캡스톤 프로젝트",
+    period: "2026.09 - 2026.12",
+    type: "개인 프로젝트",
+    tech: "Spring Boot + React Native",
+    description:
+      "가고 싶은 장소를 고르면 여행 일수에 맞게 장소를 나누고, 하루 동선을 최적화하고, 영업시간까지 확인해 일정을 만들어 주는 모바일 앱입니다. 기획부터 개발, AWS 배포까지 혼자 진행했습니다.",
+    role: [
+      "서비스 기획, MVP 범위 설정, 주차별 일정과 전환 기준 수립",
+      "Spring Boot API 서버 설계 및 구현 (장소, 일정, 동선, 여행 저장, 인증)",
+      "React Native(Expo) 앱 개발, 지도 마커와 경로선 표시",
+      "AWS EC2에 Docker Compose와 Caddy로 배포 (HTTPS, 요청 제한 적용)",
+    ],
+    techStack: [
+      "Java 21",
+      "Spring Boot",
+      "MySQL",
+      "React Native (Expo)",
+      "TypeScript",
+      "Google Routes API",
+      "Google Places API",
+      "AWS EC2",
+      "Docker",
+    ],
+    features: [
+      "직접 구현한 K-means로 가까운 장소끼리 묶어 일차별 배정",
+      "Google Routes API로 하루 방문 순서와 이동 시간 최적화",
+      "자동차, 도보, 직선거리 순의 경로 대체 전략",
+      "도착 예정 시각과 영업시간을 비교한 일정 검증",
+      "이메일, Google, Kakao 로그인 (JWT)",
+      "사용자가 순서를 바꾸면 다시 계산하고 검증",
+    ],
+    achievements: [
+      "경로 조회가 실패하는 지역에서도 대체 전략으로 일정 생성이 멈추지 않도록 개선",
+      "외부 라이브러리 없이 하루당 장소 수 상한과 하한을 지키는 K-means 구현",
+      "Python 서버 대신 Java로 직접 구현하기로 결정해 서버를 하나로 단순화",
+      "직접 서버를 배포하고 운영하며 HTTPS, 요청 제한 등 보안 설정 경험",
+    ],
+    github: "https://github.com/su0907/travel-planner",
+  },
+  convenience: {
+    title: "편의점 근태 및 인수인계 관리 시스템",
+    period: "2026.04 - 2026.06",
+    type: "개인 프로젝트",
+    tech: "Spring Boot + React + React Native",
+    description:
+      "편의점 점장과 아르바이트생을 위한 출퇴근, 근무 스케줄, 급여, 인수인계 관리 서비스입니다. 점장은 웹으로, 직원은 모바일 앱으로 사용하며 서버, 웹, 앱을 모두 혼자 개발했습니다.",
+    role: [
+      "Spring Boot API 서버 개발 (도메인별 계층 구조)",
+      "React 점장용 관리 웹, React Native 직원용 앱 개발",
+      "JWT 인증과 점장/직원 권한 구분",
+      "요구사항 정리와 기획 보고서 작성",
+    ],
+    techStack: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "JPA",
+      "MySQL",
+      "React",
+      "React Native (Expo)",
+      "Ollama (로컬 LLM)",
+      "Telegram Bot API",
+    ],
+    features: [
+      "매장 반경 500m 안에서만 가능한 위치 기반 출퇴근",
+      "스케줄과 비교한 지각 자동 감지 및 텔레그램 알림",
+      "로컬 LLM이 인수인계 내용을 분석해 이상 상황 알림",
+      "출퇴근 기록 기반 급여와 주휴수당 계산",
+      "FullCalendar 근무 스케줄 관리",
+      "공지사항 관리",
+    ],
+    achievements: [
+      "Haversine 공식으로 매장과의 거리를 계산해 출퇴근 위치 검증",
+      "AI 분석 결과에 따라 이상이 있을 때만 알림을 보내도록 설계",
+      "하나의 API 서버를 웹과 모바일 앱이 함께 사용하도록 구성",
+      "BCrypt 비밀번호 암호화와 JWT 필터로 인증 구현",
+    ],
+    github: "https://github.com/su0907/convenience-store",
+  },
+  wafer: {
+    title: "반도체 웨이퍼 이상탐지",
+    period: "2026.06",
+    type: "개인 프로젝트",
+    tech: "PyTorch + AWS GPU",
+    description:
+      "WM-811K 웨이퍼 맵 데이터셋으로 AutoEncoder와 PatchCore 두 이상탐지 모델을 4가지 전처리 방식에 걸쳐 비교한 컴퓨터비전 프로젝트입니다.",
+    role: [
+      "모델 2종 x 전처리 4종 비교 실험 설계",
+      "AWS EC2 GPU(NVIDIA T4) 학습 환경 구축",
+      "결과 분석, 시각화, 보고서 작성",
+    ],
+    techStack: ["Python", "PyTorch", "OpenCV", "AWS EC2 (T4 GPU)", "Jupyter"],
+    features: [
+      "AutoEncoder 재구성 오차 기반 이상탐지",
+      "PatchCore 특징 메모리 기반 이상탐지",
+      "CLAHE 등 전처리 방식별 성능 비교",
+      "학습 곡선과 결과 시각화",
+    ],
+    achievements: [
+      "PatchCore + CLAHE 조합으로 AUROC 0.9567 달성",
+      "전처리 방식이 이상탐지 성능에 미치는 영향 비교 분석",
+    ],
+    github: "https://github.com/su0907/wafer-anomaly-detection",
+  },
   talkdok: {
     title: "TalkDok - 독서 챌린지 앱",
-    period: "2024.03 - 2024.06",
+    period: "2025.03 - 2025.06",
     type: "팀 프로젝트",
     tech: "Flutter + Firebase",
     description:
@@ -31,10 +136,11 @@ export const projectData = {
       "팀 협업을 통한 Git 플로우 경험 (브랜치 전략, PR 리뷰)",
       "NoSQL 데이터베이스 설계 및 최적화 경험",
     ],
+    github: "https://github.com/su0907/talkdok-book-challenge",
   },
   bcoach: {
     title: "B+코치 - AI 대화형 문제풀이 앱",
-    period: "2024.09 - 2024.11",
+    period: "2025.09 - 2025.11",
     type: "팀 프로젝트",
     tech: "Spring Boot + Swift",
     description:
@@ -61,7 +167,7 @@ export const projectData = {
       "개인별 난이도 조정 시스템",
     ],
     achievements: [
-      "실시간 AI 응답 속도 75% 개선 (2초 → 0.5초)",
+      "2025 컴퓨터정보공학과 해커톤 대회 우수상 수상",
       "iOS 앱과 Spring Boot API 간 실시간 통신 구현",
       "RESTful API 설계 및 엔드포인트 최적화",
       "MySQL 데이터베이스 스키마 설계 및 쿼리 최적화",
@@ -69,7 +175,7 @@ export const projectData = {
   },
   aladin: {
     title: "알라딘 베스트셀러 데이터 분석",
-    period: "2024.09 - 2024.11",
+    period: "2025.09 - 2025.11",
     type: "개인 프로젝트",
     tech: "Python + BeautifulSoup + Pandas",
     description:

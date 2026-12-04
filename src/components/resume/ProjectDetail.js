@@ -28,7 +28,7 @@ export const ProjectDetail = ({
     );
   }
 
-  // 기존 프로젝트 레이아웃 (TalkDok, B+코치)
+  // 공통 프로젝트 레이아웃
   return (
     <div
       className={`min-h-screen ${
@@ -70,7 +70,7 @@ export const ProjectDetail = ({
           <h1 className={`text-4xl font-bold mb-3 ${themeColors.text}`}>
             {project.title}
           </h1>
-          <div className={`flex gap-4 text-sm ${themeColors.secondary} mb-4`}>
+          <div className={`flex flex-wrap gap-4 text-sm ${themeColors.secondary} mb-4`}>
             <span>📅 {project.period}</span>
             <span>👥 {project.type}</span>
             <span>💻 {project.tech}</span>
@@ -78,6 +78,16 @@ export const ProjectDetail = ({
           <p className={`text-lg ${themeColors.secondary}`}>
             {project.description}
           </p>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-lg bg-gray-900 text-white text-sm font-medium hover:bg-gray-700 transition-colors"
+            >
+              🔗 GitHub에서 코드 보기
+            </a>
+          )}
         </div>
 
         {/* 기술 스택 */}

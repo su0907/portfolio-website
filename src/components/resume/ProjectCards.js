@@ -3,6 +3,27 @@ import React from "react";
 export const ProjectCards = ({ isDarkMode, themeColors, onProjectSelect }) => {
   const projects = [
     {
+      id: "travel",
+      icon: "✈️",
+      title: "여행 일정 생성 앱",
+      subtitle: "캡스톤 프로젝트 · 개인",
+      description: "Spring Boot + React Native, 동선 최적화와 AWS 배포",
+    },
+    {
+      id: "convenience",
+      icon: "🏪",
+      title: "편의점 근태 관리",
+      subtitle: "웹 + 앱 + 서버 · 개인",
+      description: "위치 기반 출퇴근, AI 인수인계 분석, 급여 계산",
+    },
+    {
+      id: "wafer",
+      icon: "🔬",
+      title: "웨이퍼 이상탐지",
+      subtitle: "컴퓨터비전 · 개인",
+      description: "PatchCore + CLAHE로 AUROC 0.9567 달성",
+    },
+    {
       id: "talkdok",
       icon: "📚",
       title: "TalkDok",

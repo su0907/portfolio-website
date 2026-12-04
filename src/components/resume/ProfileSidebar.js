@@ -17,17 +17,16 @@ export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
           Profile / Contact
         </h3>
         <div className={`space-y-2 text-sm ${themeColors.secondary}`}>
-          <p>📅 2002.09.07</p>
           <a
             href="mailto:raanggo@naver.com"
             className="block hover:text-blue-500 transition-colors"
           >
             📧 raanggo@naver.com
           </a>
-          <p>📱 010-2925-7292</p>
           <p>🎓 인하공업전문대학</p>
           <p className="pl-4">컴퓨터정보공학과</p>
-          <p className="pl-4">3학년 재학</p>
+          <p className="pl-4">전공심화(학사) 재학</p>
+          <p className="pl-4">2027.02 졸업예정</p>
           <a
             href="https://github.com/su0907"
             target="_blank"
@@ -245,6 +244,34 @@ export const ProfileSidebar = ({ isDarkMode, themeColors }) => {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* 최근 프로젝트에서 사용한 기술 */}
+          <div>
+            <p className={`text-xs font-semibold mb-2 ${themeColors.text}`}>
+              Recent Projects
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "React Native",
+                "TypeScript",
+                "Spring Security",
+                "JPA",
+                "Python",
+                "PyTorch",
+                "AWS EC2",
+                "Docker",
+              ].map((tech) => (
+                <span
+                  key={tech}
+                  className={`text-xs px-2 py-1 rounded ${
+                    isDarkMode ? "bg-gray-700" : "bg-blue-50"
+                  } ${themeColors.secondary}`}
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
         </div>

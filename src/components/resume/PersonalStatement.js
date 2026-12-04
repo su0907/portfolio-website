@@ -29,8 +29,9 @@ export const PersonalStatement = ({ isDarkMode, themeColors }) => {
             <p>
               새로운 기술을 배우는 것을 즐기며, 팀과의 협업을 통해 더 나은
               결과물을 만들어내는 것을 중요하게 생각합니다. 특히 프로젝트 경험을
-              통해 Flutter, Spring Boot, React 등 다양한 기술 스택을 활용한
-              풀스택 개발 역량을 키워왔습니다.
+              통해 Spring Boot, React, React Native 등 다양한 기술 스택으로
+              서버부터 웹, 모바일 앱, 배포까지 직접 해 보며 풀스택 개발 역량을
+              키워왔습니다.
             </p>
             <p>
               앞으로도 끊임없이 배우고 성장하며, 기술로 사회에 가치를 더하는
@@ -73,9 +74,10 @@ export const PersonalStatement = ({ isDarkMode, themeColors }) => {
               <p>
                 인하공전에 입학하여 본격적으로 컴퓨터 공학을 공부하면서,
                 이론뿐만 아니라 실제 서비스 개발 경험의 중요성을 깨달았습니다.
-                TalkDok 프로젝트에서는 팀원들과의 협업을 통해 실시간 데이터
-                처리의 어려움을 극복했고, B+코치 프로젝트에서는 AI 기술을 접목한
-                혁신적인 서비스를 구현하며 기술적 역량을 크게 성장시켰습니다.
+                TalkDok, B+코치 팀 프로젝트로 협업을 배웠고, 3년제를 졸업한 뒤
+                더 깊이 공부하고 싶어 전공심화 과정에 진학했습니다. 이후 편의점
+                근태 관리 시스템과 여행 일정 생성 앱을 혼자 기획하고 개발하며,
+                서비스를 처음부터 끝까지 완성하는 경험을 쌓았습니다.
               </p>
             </div>
 
@@ -85,10 +87,12 @@ export const PersonalStatement = ({ isDarkMode, themeColors }) => {
               </h3>
               <p>
                 프로젝트를 진행하며 수많은 에러와 마주쳤지만, 이를 해결하는
-                과정에서 진정한 성장을 경험했습니다. Firebase 최적화 문제, AI
-                응답 속도 개선, RESTful API 설계 등 다양한 기술적 도전을 통해
-                단순히 코드를 작성하는 것이 아닌, 효율적이고 확장 가능한
-                시스템을 설계하는 능력을 키웠습니다.
+                과정에서 진정한 성장을 경험했습니다. 여행 일정 앱에서는 일부
+                지역에서 경로 조회가 실패해 일정 생성이 멈추는 문제를 자동차,
+                도보, 직선거리 순의 대체 전략으로 해결했고, 막힐 때를 대비해
+                주차별 전환 기준을 미리 정해 두고 개발했습니다. 이런 경험으로
+                단순히 코드를 작성하는 것이 아니라, 문제를 정의하고 대안을
+                준비하는 능력을 키웠습니다.
               </p>
             </div>
           </div>
@@ -129,7 +133,7 @@ export const PersonalStatement = ({ isDarkMode, themeColors }) => {
                 <p className="font-semibold mb-1">빠른 학습 능력</p>
                 <p className="text-sm">
                   새로운 기술이나 프레임워크를 빠르게 습득하며, 프로젝트마다
-                  다른 기술 스택(Flutter, Spring Boot, React)을 성공적으로
+                  다른 기술 스택(Flutter, Spring Boot, React Native, PyTorch)을
                   적용했습니다.
                 </p>
               </div>
@@ -192,7 +196,7 @@ export const PersonalStatement = ({ isDarkMode, themeColors }) => {
         >
           Motivation & Vision
           <span className="text-lg font-normal text-gray-500">
-            - 지원 동기 및 포부
+            - 개발 가치관 및 포부
           </span>
         </h2>
         <div
@@ -203,21 +207,23 @@ export const PersonalStatement = ({ isDarkMode, themeColors }) => {
           <div className={`${themeColors.secondary} leading-relaxed space-y-4`}>
             <div>
               <h3 className={`font-bold text-lg mb-2 ${themeColors.text}`}>
-                지원 동기
+                만들고 싶은 서비스
               </h3>
               <p>
                 현대 사회에서 소프트웨어는 단순한 도구를 넘어 생활의 필수 요소가
                 되었습니다. 저는 제가 개발한 서비스가 누군가의 일상을 더
                 편리하게 만들고, 새로운 가치를 창출하는 모습을 보고 싶습니다.
-                TalkDok 프로젝트를 통해 독서 습관 형성에 도움을 주고, B+코치를
-                통해 학습 효율을 높이는 경험을 하며, 기술이 사람들의 삶에
-                실질적인 도움을 줄 수 있다는 확신을 갖게 되었습니다.
+                편의점 근태 관리 시스템으로 점장과 아르바이트생의 반복 업무를
+                줄이고, 여행 일정 앱으로 여행 계획의 수고를 덜어 주는 서비스를
+                만들며, 기술이 사람들의 삶에 실질적인 도움을 줄 수 있다는 확신을
+                갖게 되었습니다.
               </p>
               <p className="mt-3">
-                귀사는 혁신적인 기술로 사용자 경험을 개선하고, 사회에 긍정적인
-                영향을 미치는 서비스를 개발하는 기업으로 알고 있습니다. 저의
-                기술력과 열정을 바탕으로 귀사의 성장에 기여하고, 동시에 저 또한
-                성장할 수 있는 기회를 얻고자 지원하게 되었습니다.
+                개발 과정에서는 AI 코딩 도구를 적극적으로 활용합니다. 다만
+                무엇을 만들지, 어떤 기술을 쓸지, 막혔을 때 어떻게 방향을 바꿀지는
+                직접 판단합니다. AI가 빠르게 코드를 만들어 주는 시대일수록,
+                문제를 정확히 정의하고 결과를 검증하는 사람이 더 중요해진다고
+                생각합니다.
               </p>
             </div>
 
@@ -228,11 +234,11 @@ export const PersonalStatement = ({ isDarkMode, themeColors }) => {
               <p>
                 입사 후 먼저 팀에 빠르게 적응하며, 기존 프로젝트의 코드베이스와
                 개발 프로세스를 익히는 데 집중하겠습니다. 동시에 제가 경험한
-                Flutter, Spring Boot, React 기술을 활용하여 팀에 실질적으로
+                Spring Boot, React, React Native 기술을 활용하여 팀에 실질적으로
                 기여할 수 있는 개발자가 되고자 합니다.
               </p>
               <p className="mt-3">
-                단기적으로는 주니어 개발자로서 맡은 업무를 완벽하게 수행하며
+                단기적으로는 주니어 개발자로서 맡은 업무를 책임지고 끝까지 완성하며
                 신뢰를 쌓고, 중장기적으로는 프로젝트 전체를 설계하고 이끌어갈 수
                 있는 시니어 개발자로 성장하고 싶습니다. 또한 기술 블로그 운영과
                 오픈소스 기여를 통해 개발 커뮤니티에도 기여하는 개발자가
