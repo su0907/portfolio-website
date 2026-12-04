@@ -152,6 +152,48 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
               themeColors={themeColors}
             />
 
+            {/* 해외연수 및 활동 */}
+            <section>
+              <h2
+                className={`text-2xl sm:text-3xl font-bold mb-6 ${themeColors.text} flex flex-wrap items-center gap-x-3`}
+              >
+                Activities
+                <span className="text-base sm:text-lg font-normal text-gray-500">
+                  - 해외연수 및 활동
+                </span>
+              </h2>
+              <div className={`${card} rounded-lg shadow-lg p-6`}>
+                <div
+                  className={`border-l-4 ${
+                    isDarkMode ? "border-blue-500" : "border-blue-600"
+                  } pl-6`}
+                >
+                  <p className={`font-bold text-lg ${themeColors.text}`}>
+                    2025.06.29 - 2025.07.07
+                  </p>
+                  <p className={`${themeColors.secondary} font-semibold`}>
+                    🇲🇾 말라야대학교 AI & Data 해외연수 (말레이시아)
+                  </p>
+                  <p
+                    className={`text-sm mt-1 ${themeColors.secondary} opacity-75`}
+                  >
+                    2025 글로벌 역량강화 프로그램 · AI & Data Excellence Summer
+                    Enrichment Program (교내 선발 20명)
+                  </p>
+                  <ul
+                    className={`text-sm mt-3 space-y-1 list-disc pl-5 ${themeColors.secondary}`}
+                  >
+                    <li>
+                      'Artificial Intelligence for Everyone', 'Data Analytics' 2과목
+                      이수 (머신러닝, 자연어 처리, 데이터 수집 및 분석)
+                    </li>
+                    <li>현지 교수진의 영어 강의로 AI와 데이터 분석 수업 수강</li>
+                    <li>말라야대학교 학생들과의 버디 프로그램, 문화 교류</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
             {/* 수상 및 자격증 */}
             <section>
               <h2
