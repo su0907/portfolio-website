@@ -212,6 +212,19 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
                 >
                   <div>
                     <p className={`font-bold text-lg ${themeColors.text}`}>
+                      2026.12
+                    </p>
+                    <p className={`${themeColors.secondary} font-semibold`}>
+                      정보처리기사 취득
+                    </p>
+                    <p
+                      className={`text-sm mt-1 ${themeColors.secondary} opacity-75`}
+                    >
+                      한국산업인력공단 주관 국가기술자격
+                    </p>
+                  </div>
+                  <div>
+                    <p className={`font-bold text-lg ${themeColors.text}`}>
                       2025.06
                     </p>
                     <p className={`${themeColors.secondary} font-semibold`}>
