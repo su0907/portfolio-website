@@ -1,6 +1,6 @@
 export const projectData = {
   travel: {
-    title: "여행 일정 생성 앱 - 캡스톤 프로젝트",
+    title: "여행 일정 생성 앱 - SW 융합 프로젝트",
     period: "2026.09 - 2026.12",
     type: "개인 프로젝트",
     tech: "Spring Boot + React Native",

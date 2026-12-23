@@ -7,7 +7,7 @@ export const ProjectCards = ({ isDarkMode, themeColors, onProjectSelect }) => {
       id: "travel",
       icon: "✈️",
       title: "여행 일정 생성 앱",
-      subtitle: "캡스톤 프로젝트 · 개인",
+      subtitle: "SW 융합 프로젝트 · 개인",
       description: "Spring Boot + React Native, 동선 최적화와 AWS 배포",
     },
     {
