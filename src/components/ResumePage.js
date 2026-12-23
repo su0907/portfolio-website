@@ -103,27 +103,6 @@ export const ResumePage = ({ isDarkMode, themeColors }) => {
                 기획부터 배포까지 직접 해 보며, 서비스를 끝까지 완성하는
                 개발자입니다.
               </p>
-
-              {/* 핵심 숫자 */}
-              <div className="mt-6 grid grid-cols-3 gap-3 max-w-md mx-auto sm:mx-0">
-                {[
-                  { value: "6", label: "프로젝트" },
-                  { value: "AWS", label: "직접 배포" },
-                  { value: "0.9567", label: "이상탐지 AUROC" },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className={`${card} rounded-lg shadow py-3 px-2 text-center`}
-                  >
-                    <p className={`text-xl font-bold ${themeColors.accent}`}>
-                      {item.value}
-                    </p>
-                    <p className={`text-xs mt-1 ${themeColors.secondary}`}>
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </header>
